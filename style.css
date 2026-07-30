@@ -1,0 +1,117 @@
+body {
+    background-color: #fff8f8;
+    color: #4f3b3f;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.photo-placeholder {
+    min-height: 420px;
+    background-color: #f8dfe4;
+    border: 2px dashed #d98b9c;
+}
+
+.open-card,
+.envelope-button {
+    transition: transform 0.2s;
+}
+
+.open-card:hover {
+    transform: translateY(-4px);
+}
+
+.message-box,
+#loveLetter {
+    max-width: 750px;
+}
+
+.letter-text {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* Simple opening envelope animation */
+.envelope {
+    position: relative;
+    display: block;
+    width: 180px;
+    height: 120px;
+    margin: auto;
+    perspective: 700px;
+}
+
+.envelope-back,
+.envelope-front,
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+}
+
+.envelope-back {
+    background: #f2a7b5;
+}
+
+.envelope-front {
+    background: linear-gradient(145deg, transparent 49%, #e98598 50%),
+                linear-gradient(215deg, transparent 49%, #ee99aa 50%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    height: 62px;
+    background: #f6bbc6;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    z-index: 4;
+}
+
+.envelope-letter {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 10px;
+    height: 90px;
+    padding-top: 16px;
+    background: white;
+    border-radius: 6px;
+    font-size: 32px;
+    z-index: 2;
+}
+
+.envelope-button:hover {
+    transform: scale(1.04);
+}
+
+.envelope-button.opening .envelope-flap {
+    animation: openFlap 0.65s forwards;
+}
+
+.envelope-button.opening .envelope-letter {
+    animation: liftLetter 0.8s 0.35s forwards;
+}
+
+.letter-card.reveal-letter {
+    animation: revealCard 0.55s ease-out;
+}
+
+@keyframes openFlap {
+    to { transform: rotateX(180deg); z-index: 1; }
+}
+
+@keyframes liftLetter {
+    to { transform: translateY(-75px); }
+}
+
+@keyframes revealCard {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 576px) {
+    .photo-placeholder {
+        min-height: 300px;
+    }
+}
